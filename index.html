@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+    body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            margin: 0; padding: 0; color: #fff;
+        }
+        .header {
+            background: #1e3c72;
+            padding: 25px;
+            text-align: center;
+            font-size: 28px;
+            cursor: pointer;
+            user-select: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: 0.4s;
+        }
+        .header:hover {background: #2a5298;}
+        table {
+            width: 100%;
+            max-width: 500px;
+            margin: 30px auto;
+            border-collapse: collapse;
+            background: white;
+            color: #333;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            display: none; /* مخفي في البداية */
+        }
+        th {
+            background: #1e3c72;
+            color: white;
+            padding: 18px;
+            font-size: 18px;
+        }
+        td {
+            padding: 14px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+        }
+        tr:nth-child(even) {background: #f8f9ff;}
+        tr:hover {background: #e3f2fd;}
+        .phone {direction: ltr; color: #d35400; font-weight: bold;}
+        img {width: 50px; height: 50px; border-radius: 50%; border: 3px solid #ddd;}
+    </style>
+</head>
+
+
+<body>
+
+<div class="header" id="toggleBtn">
+    Click to show Table / Double Click to hide Table
+</div>
+
+<table id="dataTable">
+    <thead>
+        <tr>
+            <th>First Name</th>
+            <th>Mobile</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody id="tbody">
+    </tbody>
+</table>
+
+<script>
+
+
+
+const header = document.getElementById("toggleBtn");
+const table = document.getElementById("dataTable");
+const loading = document.getElementById("loading");
+const tbody = document.getElementById("tbody");
+
+
+header.onclick = () => {
+    table.style.display = (table.style.display === "block") ? "none" : "block";
+};
+
+
+header.ondblclick = () => {
+    table.style.display = "none";
+};
+
+fetch('x.json')   
+    .then(res => {
+        if (!res.ok) throw new Error('');
+        return res.json();
+    })
+    .then(data => {
+        data.users.forEach(user => {
+            tbody.innerHTML += `
+                <tr>
+                    <td><strong>${user.firstName} ${user.lastName}</strong></td>
+                    <td class="phone">${user.phone}</td>
+                    <td>${user.email}</td>
+                </tr>
+            `;
+        });
+        loading.style.display = "none";
+    })
+    .catch(err => {
+        loading.innerHTML = `<span style="color:red">خطأ: ${err.message}</span><br>
+        تأكد إن الملف اسمه <b>x.json</b> بالظبط (حرف x صغير + .json) وفي نفس المجلد مع index.html`;
+    });
+
+
+</script>
+</body>
+</html>

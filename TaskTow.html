@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Projects Showcase</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <div class="container">
+    <h1>My Project Ideas</h1>
+    <p class="subtitle">Share the awesome projects you've built or are planning!</p>
+<br><br>
+    <div class="form-box">
+      <form id="projectForm">
+        <div class="form-group">
+          <label for="subject">Project Subject (Title)</label>
+          <input type="text" id="subject" placeholder="e.g., Online Clinic Management System" required>
+        </div>
+<br><br>
+        <div class="form-group">
+          <label for="description">Project Description</label>
+          <textarea id="description" placeholder="Explain what the project does, its purpose, and main features..." required></textarea>
+        </div>
+<br><br>
+        <div class="form-group">
+          <label for="userTypes">User Types</label>
+          <textarea id="userTypes" placeholder="e.g., Admin, Doctor, Receptionist, Patient (one per line or comma separated)" required></textarea>
+        </div>
+<br><br>
+        <div class="form-group">
+          <label for="technologies">Technologies Used</label>
+          <input type="text" id="technologies" placeholder="e.g., React, Node.js, MongoDB, Tailwind CSS" required>
+        </div>
+<br><br>
+        <button type="submit">Add Project</button>
+      </form>
+    </div>
+<br><br>
+    <div id="projectsContainer" class="projects-grid">
+      
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('project projectForm');
+    const container = document.getElementById('projectsContainer');
+
+    renderProjects();
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const project = {
+        subject: document.getElementById('subject').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        userTypes: document.getElementById('userTypes').value.trim(),
+        technologies: document.getElementById('technologies').value.trim(),
+        addedAt: new Date().toLocaleString('en-US')
+      };
+
+      let projects = JSON.parse(sessionStorage.getItem('projects')) || [];
+      projects.push(project);
+      sessionStorage.setItem('projects', JSON.stringify(projects));
+
+      
+      form.reset();
+
+      
+      renderProjects();
+    });
+
+    function renderProjects() {
+      const projects = JSON.parse(sessionStorage.getItem('projects')) || [];
+
+      if (projects.length === 0) {
+        container.innerHTML = '<div class="no-data">No projects added yet. Be the first to share your idea!</div>';
+        return;
+      }
+
+      container.innerHTML = projects.map(p => `
+        <div class="project-card">
+          <div class="card-header">
+            <h3>${p.subject}</h3>
+            <small>Added: ${p.addedAt}</small>
+          </div>
+          <div class="card-body">
+            <p><strong>Description:</strong><br>${p.description}</p>
+            <p><strong>User Types:</strong><br>
+              <div class="user-types">${p.userTypes.replace(/\n/g, '<br>')}</div>
+            </p>
+            <p><strong>Technologies:</strong></p>
+            <div class="tech-stack">
+              ${p.technologies.split(',').map(t => `<span class="tech">${t.trim()}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+  </script>
+</body>
+</html>

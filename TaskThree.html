@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Registration</h2>
+    <input type="text" id="fname" placeholder="First Name">
+    <br><br>
+    <input type="text" id="lname" placeholder="Last Name">
+    <br><br> 
+    <input type="email" id="email" placeholder="Email">
+    <br><br>
+    <input type="password" id="password" placeholder="Password">
+    <br><br>
+    <button id="registerBtn">Register</button>
+
+    <script>
+        document.getElementById("registerBtn").onclick=function(){
+            let firstName=document.getElementById("fname").value;
+            let lastName=document.getElementById("lname").value;
+            let email=document.getElementById("email").value;
+            let password=document.getElementById("password");
+
+
+            let user={
+                firstName:firstName,
+                lastName: lastName,
+                email: email,
+                password: password
+            };
+
+            localStorage.setItem("userData",JSON.stringify(user));
+            alert("Registration successful");
+        }
+    </script>
+</body>
+</html>

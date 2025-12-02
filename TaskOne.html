@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="container">
+    <h1>Personal Information Form</h1>
+
+    <div class="form-container">
+      <form id="personalForm">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="age">Your Age</label>
+          <input type="number" id="age" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label for="gender">Gender</label>
+          <select id="gender" required>
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Brief Description</label>
+          <textarea id="description" rows="4" placeholder="Tell us about yourself..." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="major">Major & University</label>
+          <input type="text" id="major" placeholder="e.g., Computer Science - Harvard University" required>
+        </div>
+
+        <div class="form-group">
+          <label>Preferred Programming Languages (select at least 3)</label>
+          <div class="checkbox-group">
+            <div class="checkbox-item">
+              <input type="checkbox" id="js" value="JavaScript">
+              <label for="js">JavaScript</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="python" value="Python">
+              <label for="python">Python</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="java" value="Java">
+              <label for="java">Java</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="cpp" value="C++">
+              <label for="cpp">C++</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="csharp" value="C#">
+              <label for="csharp">C#</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="go" value="Go">
+              <label for="go">Go</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="rust" value="Rust">
+              <label for="rust">Rust</label>
+            </div>
+            <div class="checkbox-item">
+              <input type="checkbox" id="typescript" value="TypeScript">
+              <label for="typescript">TypeScript</label>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+
+    <div id="cardsContainer" class="cards-container"></div>
+  </div>
+
+<script>
+    const form=document.getElementById("personalForm");
+    
+    form.addEventListener('submit',function(e){
+        e.preventDefault();
+
+        const selectedLangs = [];
+      document.querySelectorAll('input[type="checkbox"]:checked').forEach(cb => {
+        selectedLangs.push(cb.value);
+      });
+
+      if(selectedLangs.length<3)
+      {
+        alert('Please select at least 3 programming languages!');
+    return;  
+    }
+const person={
+    name:document.getElementById('name').value,
+    age:document.getElementById('age').value,
+    gender: document.getElementById('gender').value,
+    description: document.getElementById('description').value.trim(),
+    major: document.getElementById('major').value.trim(),
+    languages: selectedLangs,
+    timestamp: new Date().toLocaleString()
+
+};
+let people=JSON.parse(localStorage.getItem('people'))||[];
+people.push(person);
+localStorage.setItem('people',JSON.stringify(people));
+
+form.reset();
+displayCards();
+
+    });
+
+    function displayCards(){
+        const people=JSON.parse(localStorage.getItem('people'))||[];
+        if (people.length===0){
+            cardsContainer.innerHTML='<p style="text-align:center; color:white; grid-column: 1 / -1; font-size:18px;">No submissions yet. Be the first!</p>';
+        return;
+        }
+cardsContainer.innerHTML=people.map(person=>
+`
+        <div class="card">
+          <div class="card-header">
+            <h3>${person.name}</h3>
+            <small>${person.timestamp}</small>
+          </div>
+          <div class="card-body">
+            <p><strong>Age:</strong> ${person.age}</p>
+            <p><strong>Gender:</strong> ${person.gender}</p>
+            <p><strong>Major & University:</strong> ${person.major}</p>
+            <p><strong>Description:</strong> ${person.description}</p>
+            <p><strong>Languages:</strong></p>
+            <div class="languages">
+              ${person.languages.map(lang => `<span class="lang-tag">${lang}</span>`).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');        
+
+    }
+
+</script>
+
+
+</body>
+</html>
